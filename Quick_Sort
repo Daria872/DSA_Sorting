@@ -1,0 +1,50 @@
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+//PLace the element at the correct position by comparison with the adjacent
+
+int findPartition(vector<int>&arr, int low, int high){
+    int pivot=arr[low];
+    int i=low,j=high;
+    while(i<j){
+        while(arr[i]<=pivot && i<=high-1){
+            i++;
+        }
+        while(arr[j]>pivot && j>=low+1){
+            j--;
+        }
+        if(i<j) swap(arr[i],arr[j]);
+    }
+    swap(arr[low],arr[j]);
+    return j;
+}
+
+void qs(vector<int>&arr, int low, int high){
+    if(low<high){
+        int pIndex=findPartition(arr,low,high);
+        qs(arr,low,pIndex-1);
+        qs(arr,pIndex+1,high);
+    }
+}
+
+int main() {
+    int n;
+    cout<<"Enter n:"<<endl;
+    cin>>n;
+    vector<int>arr;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        arr.push_back(x);
+    }
+    qs(arr,0,n-1);
+    cout<<"Array after sorting:"<<endl;
+    for(int x:arr){
+        cout<<x<<" ";
+    }
+}
