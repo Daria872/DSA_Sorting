@@ -1,6 +1,8 @@
 // Online C++ compiler (editor)
 // Write and run C++ online using this editor.
 
+//Choose the minimum element, and place it in the appropriate beginning positions.
+
 #include <iostream>
 #include <vector>
 
