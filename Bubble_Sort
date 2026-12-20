@@ -1,0 +1,36 @@
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+//PLace the maximum element at the appropriate end position
+
+void func(vector<int>&arr, int n){
+    for(int i=n-1;i>=1;i--){
+        for(int j=i;j>=0;j--){
+            if(arr[j]>arr[i]){
+                swap(arr[j],arr[i]);
+            }
+        }
+    }
+}
+
+int main() {
+    int n;
+    cout<<"Enter n:"<<endl;
+    cin>>n;
+    vector<int>arr;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        arr.push_back(x);
+    }
+    func(arr,n);
+    cout<<"Array after sorting:"<<endl;
+    for(int x:arr){
+        cout<<x<<" ";
+    }
+}
